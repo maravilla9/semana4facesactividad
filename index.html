@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 4 · ¿Le suma o le resta? | La Dirección de Proyectos Fases 1 a 3</title>
+<meta property="og:title" content="¿Le suma o le resta? · Semana 4">
+<meta property="og:description" content="Actividad de recreación del módulo La Dirección de Proyectos Fases 1 a 3. Diplomado en Project Management, Utel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  :root{--cielo:#38bdf8;--azul:#0369a1;--marino:#0c2d48;--sol:#fbbf24;--sub:#4b6478;--linea:#d6eaf7;--favor:#16a34a;--contra:#e11d48;--fondo:#eaf6ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--marino);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;
+    background:linear-gradient(180deg,#bfe6ff 0%,#eaf6ff 45%,#fff8e6 100%)}
+  h1,h2,h3,.baloo{font-family:'Baloo 2',sans-serif}
+  .nubes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .nube{position:absolute;background:#fff;border-radius:60px;opacity:.75;animation:viento linear infinite}
+  .nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .nube::before{width:55%;height:140%;left:15%;top:-60%}.nube::after{width:40%;height:110%;right:12%;top:-40%}
+  @keyframes viento{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+  header,main,footer{position:relative;z-index:1}
+  header{background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid var(--sol);padding:12px 18px}
+  .head-in{position:relative;max-width:900px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .head-in img{height:46px}
+  .head-txt small{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--marino);background:var(--sol);padding:3px 10px;border-radius:30px;margin-bottom:3px}
+  .head-txt h1{font-size:1.15rem;font-weight:800;line-height:1.2}
+  .sonido{margin-left:auto;background:#fff;border:2px solid var(--linea);border-radius:30px;padding:7px 14px;font-family:inherit;font-weight:700;color:var(--marino);cursor:pointer;font-size:.88rem}
+  main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:22px 16px 40px}
+  .card{background:#fff;border-radius:28px;box-shadow:0 18px 44px rgba(3,105,161,.14);padding:26px;border:2px solid #fff}
+  .oculto{display:none!important}
+  h2{font-size:1.6rem;font-weight:800;margin-bottom:8px;color:var(--azul)}
+  p{line-height:1.6}
+  .caso{background:#f0f9ff;border:2px dashed var(--cielo);border-radius:18px;padding:14px 16px;margin:14px 0}
+  .caso b{color:var(--azul)}
+  .reglas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .regla{border-radius:18px;padding:14px;color:#fff;font-weight:800;display:flex;gap:10px;align-items:center}
+  .regla span{font-size:1.6rem}
+  .r-favor{background:linear-gradient(135deg,#16a34a,#4ade80)}
+  .r-contra{background:linear-gradient(135deg,#e11d48,#fb7185)}
+  label{font-weight:800;display:block;margin:16px 0 6px}
+  input[type=text]{width:100%;max-width:420px;padding:13px 15px;border:2px solid var(--linea);border-radius:16px;font-family:inherit;font-size:1rem}
+  input[type=text]:focus{outline:none;border-color:var(--cielo)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:18px;padding:14px 28px;font-family:inherit;font-size:1.02rem;font-weight:800;cursor:pointer;color:var(--marino);background:var(--sol);box-shadow:0 6px 0 #d99a00;transition:transform .1s,box-shadow .1s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
+  .btn.sec{background:#fff;border:2px solid var(--linea);box-shadow:none}
+  .btn.azul{background:var(--azul);color:#fff;box-shadow:0 6px 0 #024a73}
+  .btn:disabled{background:#dbe7ef;color:#9db1c0;box-shadow:none;cursor:not-allowed;transform:none}
+  .acciones{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+
+  .barra{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .vuelo{flex:1;min-width:200px;height:34px;position:relative;background:#fff;border-radius:30px;border:2px solid var(--linea);overflow:hidden}
+  .vuelo .ruta{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#bae6fd,#7dd3fc);transition:width .6s ease}
+  .vuelo .avion{position:absolute;top:50%;left:0;transform:translate(-10%,-50%);font-size:1.4rem;transition:left .6s ease}
+  .vuelo .dest{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:1.1rem}
+  .stats{display:flex;gap:8px}
+  .stat{background:#fff;border-radius:14px;padding:6px 12px;font-size:.88rem;font-weight:800;border:2px solid var(--linea)}
+  .stat b{color:var(--azul)}
+
+  .zona{position:relative;max-width:520px;margin:0 auto}
+  .contador{text-align:center;font-weight:800;color:var(--sub);margin-bottom:10px;font-size:.9rem}
+  .tarjeta{background:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(3,105,161,.18);padding:26px 22px;text-align:center;touch-action:pan-y;user-select:none;cursor:grab;border:3px solid #fff;transition:border-color .2s;animation:aterriza .45s ease}
+  .tarjeta.arrastre{transition:none}
+  .tarjeta .ico{font-size:3.4rem;display:block;margin-bottom:6px}
+  .tarjeta h3{font-size:1.5rem;color:var(--marino);line-height:1.1;margin-bottom:8px}
+  .tarjeta p{color:var(--sub);font-size:1rem}
+  .tarjeta .tag{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:800;color:var(--azul);background:#e0f2fe;border-radius:30px;padding:4px 12px}
+  @keyframes aterriza{0%{transform:translateY(-30px) rotate(-3deg);opacity:0}100%{transform:none;opacity:1}}
+  .sello{position:absolute;top:18px;font-family:'Baloo 2';font-weight:800;font-size:1.3rem;padding:2px 12px;border:3px solid;border-radius:10px;opacity:0;transform:rotate(-12deg)}
+  .sello.f{right:18px;color:var(--favor)}.sello.c{left:18px;color:var(--contra);transform:rotate(12deg)}
+  .botones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .elige{border:none;border-radius:20px;padding:14px 10px;font-family:inherit;font-size:1.05rem;font-weight:800;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s}
+  .elige span{font-size:1.6rem}
+  .elige.contra{background:var(--contra);box-shadow:0 6px 0 #9f1239}
+  .elige.favor{background:var(--favor);box-shadow:0 6px 0 #166534}
+  .elige:active{transform:translateY(4px)}
+  .elige:disabled{opacity:.35;cursor:default;transform:none}
+  .ayuda{text-align:center;font-size:.82rem;color:var(--sub);margin-top:10px}
+  .retro{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:13px 15px;margin-top:16px;font-size:.96rem;line-height:1.5}
+  .retro .ico{font-size:1.4rem;line-height:1}
+  .retro b{display:block;margin-bottom:2px}
+  .retro.bien{background:#ecfdf3;color:#166534}
+  .retro.pista{background:#fff8dc;color:#7a5200;border:2px dashed #f5c542}
+  .retro.mal{background:#fff1f2;color:#9f1239}
+  .centro{text-align:center;margin-top:14px}
+  .sacude{animation:sacudir .4s}
+  @keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .flota{position:fixed;font-weight:900;color:var(--favor);font-size:1.3rem;pointer-events:none;z-index:60;animation:flota 1s ease forwards}
+  @keyframes flota{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px)}}
+
+  .mapa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .col{border-radius:18px;padding:12px}
+  .col h4{font-family:'Baloo 2';font-size:1.05rem;margin-bottom:6px}
+  .col.f{background:#ecfdf3;color:#166534}.col.c{background:#fff1f2;color:#9f1239}
+  .col div{background:#fff;border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700;font-size:.9rem;color:var(--marino)}
+  .resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .res{background:#f0f9ff;border-radius:20px;padding:16px;text-align:center}
+  .res b{display:block;font-family:'Baloo 2';font-size:2.2rem;color:var(--azul);line-height:1.1}
+  .res span{font-size:.85rem;color:var(--sub)}
+  .certificado{position:relative;background:#fff;border:3px solid var(--cielo);border-radius:22px;padding:32px 26px;text-align:center;margin:20px auto;max-width:620px;overflow:hidden}
+  .certificado::before{content:"";position:absolute;inset:10px;border:1px dashed var(--linea);border-radius:14px;pointer-events:none}
+  .certificado img{height:50px;margin-bottom:10px}
+  .certificado .tit{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);font-weight:800}
+  .certificado h3{font-size:1.5rem;margin:6px 0 12px;color:var(--azul)}
+  .certificado .nombre{font-family:'Baloo 2';font-size:1.7rem;font-weight:800;margin:4px 0 10px;border-bottom:3px solid var(--sol);display:inline-block;padding:0 18px 2px}
+  .certificado p{font-size:.92rem}
+  .certificado .pts{display:inline-block;margin:12px 0;background:var(--azul);color:#fff;border-radius:30px;padding:8px 20px;font-weight:800}
+  .firma{margin-top:16px;font-size:.9rem}
+  .firma .linea{width:220px;border-top:1.5px solid var(--marino);margin:0 auto 6px}
+  .firma b{display:block}
+  .compartir{text-align:center;margin-top:22px}
+  .compartir p{font-weight:800;margin-bottom:10px}
+  .redes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .red{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:10px 18px;color:#fff;font-weight:800;font-size:.9rem;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+  .red svg{width:18px;height:18px;fill:#fff}
+  .fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.li{background:#0a66c2}.wa{background:#25d366}.x{background:#111}
+  .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);opacity:0;visibility:hidden;background:var(--marino);color:#fff;padding:12px 20px;border-radius:14px;font-size:.9rem;max-width:90%;transition:transform .3s;z-index:50;text-align:center}
+  .aviso.ver{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+  footer{text-align:center;padding:16px;font-size:.88rem;color:var(--sub);background:rgba(255,255,255,.7)}
+  footer b{color:var(--marino)}
+  @media (max-width:600px){
+    .head-in img{height:38px}.head-txt h1{font-size:1rem}.head-txt small{font-size:.66rem}
+    .sonido{position:absolute;top:0;right:0;padding:6px 10px;font-size:.8rem}
+    .card{padding:18px;border-radius:22px}
+    .tarjeta h3{font-size:1.3rem}
+    .stats{width:100%;justify-content:space-between}.stat{font-size:.8rem}
+    .regla{font-size:.88rem;padding:12px}
+    .certificado .nombre{font-size:1.35rem}
+  }
+</style>
+</head>
+<body>
+<div class="nubes" id="nubes"></div>
+
+<header>
+  <div class="head-in">
+    <img src="data:image/png;base64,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" alt="Utel Universidad">
+    <div class="head-txt">
+      <small>Semana 4 · Actividad de recreación</small>
+      <h1>La Dirección de Proyectos Fases 1 a 3</h1>
+    </div>
+    <button class="sonido" id="btnSonido">🔊 Sonido</button>
+  </div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="pInicio" class="card">
+    <h2>✈️ ¿Le suma o le resta?</h2>
+    <p>Para gestionar a los involucrados, primero hay que saber de qué lado está cada uno.</p>
+    <div class="caso"><b>El caso:</b> el Nuevo Aeropuerto en el ex lago de Texcoco. Te aparecerán 6 involucrados y en cada uno decides si su interés estaba <b>a favor</b> o <b>en contra</b> del proyecto.</div>
+    <div class="reglas">
+      <div class="regla r-contra"><span>👎</span>En contra: le resta</div>
+      <div class="regla r-favor"><span>👍</span>A favor: le suma</div>
+    </div>
+    <p style="font-size:.92rem;color:var(--sub)">Desliza la tarjeta o usa los botones. Si te equivocas, te damos una pista y lo intentas otra vez.</p>
+    <label for="nombre">Escribe tu nombre para tu certificado</label>
+    <input type="text" id="nombre" placeholder="Nombre y apellido" maxlength="60">
+    <div class="acciones"><button class="btn" id="btnIniciar" disabled>¡Despegar! ✈️</button></div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="pJuego" class="oculto">
+    <div class="barra">
+      <div class="vuelo"><div class="ruta" id="ruta"></div><span class="avion" id="avion">✈️</span><span class="dest">🏁</span></div>
+      <div class="stats">
+        <div class="stat">⏱ <b id="tiempo">00:00</b></div>
+        <div class="stat">✅ <b id="puntos">0</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="zona">
+        <div class="contador" id="contador"></div>
+        <div class="tarjeta" id="tarjeta"></div>
+        <div class="botones">
+          <button class="elige contra" id="bContra"><span>👎</span>En contra</button>
+          <button class="elige favor" id="bFavor"><span>👍</span>A favor</button>
+        </div>
+        <div class="ayuda">También puedes deslizar: ← en contra · a favor →</div>
+        <div class="retro oculto" id="retro"></div>
+        <div class="centro"><button class="btn azul oculto" id="btnContinuar">Siguiente ▶</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIN -->
+  <section id="pFin" class="card oculto">
+    <h2 id="finTitulo">🛬 ¡Aterrizaste!</h2>
+    <p id="mensajeFinal"></p>
+    <div class="resumen">
+      <div class="res"><b id="rPuntos">0</b><span>Puntos de 100</span></div>
+      <div class="res"><b id="rAciertos">0/0</b><span>Al primer intento</span></div>
+      <div class="res"><b id="rTiempo">00:00</b><span>Tiempo total</span></div>
+    </div>
+    <p style="font-weight:800">Así quedó el mapa de involucrados:</p>
+    <div class="mapa">
+      <div class="col c"><h4>👎 En contra</h4><div id="mContra"></div></div>
+      <div class="col f"><h4>👍 A favor</h4><div id="mFavor"></div></div>
+    </div>
+    <p style="font-size:.92rem;color:var(--sub)">Cuando hay involucrados fuertes en contra, el director tiene que comunicarse con ellos desde el inicio y escuchar sus inquietudes, no solo con quienes ya apoyan.</p>
+
+    <div class="certificado" id="certificado">
+      <img src="data:image/png;base64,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" alt="Utel Universidad">
+      <div class="tit">Certificado de participación</div>
+      <h3>¿Le suma o le resta?</h3>
+      <p>Se otorga a</p>
+      <div class="nombre" id="cNombre"></div>
+      <p>por completar la actividad de recreación de la Semana 4 del módulo<br><b>La Dirección de Proyectos Fases 1 a 3</b><br>Diplomado en Project Management</p>
+      <div class="pts" id="cPuntos"></div>
+      <p style="font-size:.8rem;color:var(--sub)" id="cFecha"></p>
+      <div class="firma"><div class="linea"></div><b>Dr. Armando Sandoval Maravilla</b>Docente Utel</div>
+    </div>
+    <div class="acciones" style="justify-content:center">
+      <button class="btn" id="btnDescargar">⬇ Descargar certificado</button>
+      <button class="btn sec" id="btnReintentar">↻ Intentar de nuevo</button>
+    </div>
+    <div class="compartir">
+      <p>Comparte tu resultado</p>
+      <div class="redes">
+        <a class="red fb" id="shFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2V2h-3c-3 0-4 2-4 4v2H8v3h2v11h4V11h3l.5-3H14z"/></svg>Facebook</a>
+        <button class="red ig" id="shIg"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2.1 9.8a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8C4.3 15.5 4.4 12.5 4.4 11s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.6 3.5C7.9 3 10.9 3.1 12.3 3.1s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.8z"/></svg>Instagram</button>
+        <a class="red li" id="shLi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg>LinkedIn</a>
+        <a class="red wa" id="shWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.4-.7-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.5-.2.7-.1l2.3 1.1c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg>WhatsApp</a>
+        <a class="red x" id="shX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>X</a>
+      </div>
+      <p style="font-size:.8rem;color:var(--sub);font-weight:400;margin-top:10px">Para Instagram, descarga tu certificado y súbelo a tu historia o publicación.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Docente: <b>Dr. Armando Sandoval Maravilla</b> · Diplomado en Project Management · Utel</footer>
+<div class="aviso" id="aviso"></div>
+
+<script>
+const INV = [
+  {ico:"🛫", t:"Aerolíneas", d:"Operaban en un aeropuerto saturado y necesitaban más pistas y horarios.", ok:"favor",
+   pista:"Piensa en lo que ganan con un aeropuerto más grande: más vuelos y más pasajeros.",
+   expl:"Un aeropuerto con más capacidad les permitía crecer. Su interés estaba a favor."},
+  {ico:"🌽", t:"Ejidatarios de Atenco", d:"Sus tierras están junto al ex lago y ya habían frenado un intento de aeropuerto en 2001–2002.", ok:"contra",
+   pista:"Ya se habían opuesto antes a un aeropuerto en esa zona. ¿Qué crees que defendían?",
+   expl:"Defendían sus tierras y su forma de vida, y se organizaron contra el proyecto. Su interés estaba en contra."},
+  {ico:"🏗️", t:"Constructoras", d:"Ganaron contratos para levantar pistas, la terminal y la cimentación.", ok:"favor",
+   pista:"Si la obra sigue, ¿qué pasa con sus contratos?",
+   expl:"Mientras la obra avanzara, tenían trabajo y contratos. Su interés estaba a favor."},
+  {ico:"🦩", t:"Grupos ambientalistas", d:"Les preocupaban las aves del lago, el agua y el riesgo de inundaciones en la zona.", ok:"contra",
+   pista:"Les preocupaba lo que la obra le haría al lago y a sus aves.",
+   expl:"Advertían daños al agua, a las aves y riesgo de inundaciones. Su interés estaba en contra."},
+  {ico:"💼", t:"Inversionistas con bonos", d:"Prestaron dinero al proyecto comprando bonos que se pagarían con los ingresos del aeropuerto.", ok:"favor",
+   pista:"Su dinero se recuperaría con lo que ganara el aeropuerto. ¿Les convenía que se construyera?",
+   expl:"Necesitaban que el aeropuerto operara para recuperar su inversión. Su interés estaba a favor."},
+  {ico:"🧳", t:"Turismo y comercio", d:"Hoteles, agencias y negocios esperaban más visitantes de todo el mundo.", ok:"favor",
+   pista:"Más vuelos significan más visitantes. ¿Eso le suma o le resta a un hotel?",
+   expl:"Más vuelos traían más turistas y más ventas. Su interés estaba a favor."}
+];
+
+let sonidoOn = true, ctx = null;
+function audio(){ if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ctx && ctx.state==="suspended") ctx.resume(); return ctx; }
+function tono(freq, ini, dur, tipo="sine", vol=.18){
+  const c = audio(); if(!c || !sonidoOn) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = tipo; o.frequency.value = freq;
+  const t = c.currentTime + ini;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.001, t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+const SND = {
+  clic(){ tono(660,0,.08,"triangle",.12); },
+  bien(){ tono(784,0,.12); tono(1047,.09,.22); },
+  mal(){ tono(300,0,.16,"triangle",.16); tono(220,.12,.25,"triangle",.14); },
+  despega(){ [392,523,659,784].forEach((f,i)=>tono(f,i*.08,.2)); },
+  final(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tono(f,i*.12,.3,"triangle",.16)); }
+};
+document.getElementById("btnSonido").addEventListener("click", e => {
+  sonidoOn = !sonidoOn; e.target.textContent = sonidoOn ? "🔊 Sonido" : "🔇 Silencio"; if(sonidoOn) SND.clic();
+});
+
+// nubes
+(function(){ const n = document.getElementById("nubes");
+  for(let i=0;i<6;i++){ const d = document.createElement("div"); d.className = "nube";
+    const w = 90 + Math.random()*120; d.style.width = w+"px"; d.style.height = (w*.32)+"px";
+    d.style.top = (5 + Math.random()*80) + "%"; d.style.animationDuration = (40 + Math.random()*40) + "s"; d.style.animationDelay = (-Math.random()*60) + "s";
+    n.appendChild(d); } })();
+
+function fiesta(o){ if(window.confetti) window.confetti(o); }
+const $ = id => document.getElementById(id);
+let idx = 0, puntos = 0, segundos = 0, reloj = null, nombre = "", intentos = 0, bloqueado = false;
+const resultados = [];
+
+$("nombre").addEventListener("input", e => { $("btnIniciar").disabled = e.target.value.trim().length < 3; });
+$("nombre").addEventListener("keydown", e => { if(e.key==="Enter" && !$("btnIniciar").disabled) iniciar(); });
+$("btnIniciar").addEventListener("click", iniciar);
+$("btnReintentar").addEventListener("click", () => location.reload());
+$("bFavor").addEventListener("click", () => elegir("favor"));
+$("bContra").addEventListener("click", () => elegir("contra"));
+$("btnContinuar").addEventListener("click", () => { SND.clic(); idx++; idx < INV.length ? mostrar() : terminar(); });
+document.addEventListener("keydown", e => {
+  if($("pJuego").classList.contains("oculto")) return;
+  if(e.key === "ArrowRight" && !$("bFavor").disabled) elegir("favor");
+  if(e.key === "ArrowLeft" && !$("bContra").disabled) elegir("contra");
+  if(e.key === "Enter" && !$("btnContinuar").classList.contains("oculto")) $("btnContinuar").click();
+});
+
+function iniciar(){
+  audio(); SND.despega();
+  nombre = $("nombre").value.trim();
+  $("pInicio").classList.add("oculto"); $("pJuego").classList.remove("oculto");
+  reloj = setInterval(() => { segundos++; $("tiempo").textContent = fmt(segundos); }, 1000);
+  mostrar();
+}
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function fmtP(n){ return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+function avance(p){ $("ruta").style.width = p + "%"; $("avion").style.left = "calc(" + p + "% - " + (p*0.3) + "px)"; }
+
+function mostrar(){
+  const v = INV[idx]; intentos = 0; bloqueado = false;
+  $("contador").textContent = "Involucrado " + (idx+1) + " de " + INV.length;
+  const t = $("tarjeta");
+  t.style.transform = ""; t.style.borderColor = "#fff";
+  t.innerHTML = `<div class="sello c" id="sc">EN CONTRA</div><div class="sello f" id="sf">A FAVOR</div><span class="ico">${v.ico}</span><h3>${v.t}</h3><p>${v.d}</p><span class="tag">Nuevo Aeropuerto · Texcoco</span>`;
+  t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+  $("bFavor").disabled = false; $("bContra").disabled = false;
+  $("retro").className = "retro oculto"; $("btnContinuar").classList.add("oculto");
+  avance(idx / INV.length * 100);
+}
+
+// deslizar
+(function(){
+  const t = $("tarjeta"); let x0 = null, dx = 0;
+  t.addEventListener("pointerdown", e => { if(bloqueado) return; x0 = e.clientX; dx = 0; t.classList.add("arrastre"); t.setPointerCapture(e.pointerId); });
+  t.addEventListener("pointermove", e => { if(x0 === null) return; dx = e.clientX - x0;
+    t.style.transform = `translateX(${dx}px) rotate(${dx/18}deg)`;
+    const sf = $("sf"), sc = $("sc"); if(sf) sf.style.opacity = Math.max(0, dx/90); if(sc) sc.style.opacity = Math.max(0, -dx/90); });
+  const fin = () => { if(x0 === null) return; t.classList.remove("arrastre"); x0 = null;
+    t.style.transform = ""; const sf = $("sf"), sc = $("sc"); if(sf) sf.style.opacity = 0; if(sc) sc.style.opacity = 0;
+    if(dx > 80 && !$("bFavor").disabled) elegir("favor"); else if(dx < -80 && !$("bContra").disabled) elegir("contra"); dx = 0; };
+  t.addEventListener("pointerup", fin); t.addEventListener("pointercancel", fin);
+})();
+
+function elegir(k){
+  if(bloqueado) return;
+  const v = INV[idx], ok = k === v.ok; intentos++;
+  if(!ok && intentos === 1){
+    SND.mal(); $("tarjeta").classList.remove("sacude"); void $("tarjeta").offsetWidth; $("tarjeta").classList.add("sacude");
+    $(k === "favor" ? "bFavor" : "bContra").disabled = true;
+    retro("pista", "💡", "Casi. Aquí va una pista:", v.pista + " Inténtalo otra vez.");
+    return;
+  }
+  bloqueado = true;
+  $("bFavor").disabled = true; $("bContra").disabled = true;
+  const valor = ok ? (intentos === 1 ? 1 : .5) : 0;
+  resultados[idx] = valor; puntos += valor;
+  const t = $("tarjeta"); t.style.borderColor = v.ok === "favor" ? "var(--favor)" : "var(--contra)";
+  const s = $(v.ok === "favor" ? "sf" : "sc"); if(s) s.style.opacity = 1;
+  if(ok){ SND.bien(); flotante(t, intentos === 1 ? "+1 ✨" : "+½ 👍");
+    retro("bien", "✅", intentos === 1 ? "¡Correcto!" : "¡Bien, lo lograste!", v.expl); }
+  else { SND.mal(); retro("mal", "💡", "La respuesta era: " + (v.ok === "favor" ? "a favor." : "en contra."), v.expl); }
+  $("puntos").textContent = fmtP(puntos);
+  avance((idx+1) / INV.length * 100);
+  $("btnContinuar").textContent = idx < INV.length-1 ? "Siguiente ▶" : "Aterrizar 🛬";
+  $("btnContinuar").classList.remove("oculto");
+  setTimeout(() => $("btnContinuar").scrollIntoView({behavior:"smooth", block:"center"}), 300);
+}
+function retro(tipo, ico, titulo, txt){ const r = $("retro"); r.className = "retro " + tipo; r.innerHTML = `<span class="ico">${ico}</span><span><b>${titulo}</b>${txt}</span>`; }
+function flotante(el, txt){ const r = el.getBoundingClientRect(); const f = document.createElement("div"); f.className = "flota"; f.textContent = txt;
+  f.style.left = (r.right - 90) + "px"; f.style.top = (r.top + 10) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000); }
+let tAviso; function avisar(txt){ const a = $("aviso"); a.textContent = txt; a.className = "aviso ver"; clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("ver"), 2600); }
+
+function terminar(){
+  clearInterval(reloj); SND.final();
+  const pts = Math.round(puntos / INV.length * 100);
+  $("pJuego").classList.add("oculto"); $("pFin").classList.remove("oculto");
+  $("finTitulo").textContent = pts >= 80 ? "🛬 ¡Aterrizaje perfecto!" : pts >= 50 ? "🛬 Buen vuelo" : "🛬 Aterrizaje con turbulencia";
+  $("rAciertos").textContent = resultados.filter(v => v === 1).length + "/" + INV.length;
+  $("rTiempo").textContent = fmt(segundos);
+  let n = 0; const cont = setInterval(() => { n = Math.min(pts, n+2); $("rPuntos").textContent = n; if(n >= pts) clearInterval(cont); }, 20);
+  $("mFavor").outerHTML = INV.filter(v => v.ok === "favor").map(v => `<div>${v.ico} ${v.t}</div>`).join("");
+  $("mContra").outerHTML = INV.filter(v => v.ok === "contra").map(v => `<div>${v.ico} ${v.t}</div>`).join("");
+  $("cNombre").textContent = nombre;
+  $("cPuntos").textContent = pts + " / 100 puntos · " + fmt(segundos);
+  $("cFecha").textContent = new Date().toLocaleDateString("es-MX", {day:"numeric", month:"long", year:"numeric"});
+  $("mensajeFinal").textContent =
+    pts >= 80 ? "¡Excelente, " + nombre + "! Sabes leer de qué lado está cada involucrado, que es el primer paso para gestionarlos." :
+    pts >= 50 ? "Buen trabajo, " + nombre + ". Identificaste a varios involucrados. Revisa las pistas de los que se te complicaron." :
+    nombre + ", cada involucrado tiene sus propios intereses. Vuelve a intentarlo y fíjate en las pistas.";
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(pts >= 50){ const fin = Date.now() + 1800;
+    (function lluvia(){ fiesta({particleCount:5, angle:60, spread:55, origin:{x:0}, colors:["#38bdf8","#fbbf24","#ffffff"]}); fiesta({particleCount:5, angle:120, spread:55, origin:{x:1}, colors:["#38bdf8","#fbbf24","#ffffff"]}); if(Date.now() < fin) requestAnimationFrame(lluvia); })(); }
+  prepararCompartir(pts);
+}
+function prepararCompartir(pts){
+  const url = location.href.split("#")[0];
+  const txt = `Obtuve ${pts}/100 en la actividad ¿Le suma o le resta? del módulo La Dirección de Proyectos Fases 1 a 3 ✈️ #Utel #ProjectManagement`;
+  $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+  $("shLi").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+  $("shWa").href = "https://wa.me/?text=" + encodeURIComponent(txt + " " + url);
+  $("shX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url);
+  $("shIg").onclick = async () => { const img = await imagen();
+    try{ const blob = await (await fetch(img)).blob(); const file = new File([blob], "certificado-involucrados.png", {type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], text:txt}); return; } }catch(e){}
+    descargar(img); avisar("📸 Descargamos tu certificado. Súbelo a tu historia de Instagram."); };
+}
+async function imagen(){ const c = await html2canvas($("certificado"), {scale:2, backgroundColor:"#ffffff"}); return c.toDataURL("image/png"); }
+function descargar(img){ const a = document.createElement("a"); a.href = img; a.download = "certificado-involucrados-" + nombre.replace(/\s+/g,"-") + ".png"; a.click(); }
+$("btnDescargar").addEventListener("click", async () => { SND.clic(); descargar(await imagen()); });
+</script>
+</body>
+</html>
